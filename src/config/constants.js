@@ -7,13 +7,20 @@ export const getExtUrl = (file) =>
         ? chrome.runtime.getURL(file)
         : file;
 
+// Helper para caminhos do core (que residem sob a pasta core/ quando utilizado como submódulo)
+export const getCoreExtUrl = (file) => {
+    const clean = file.startsWith("/") ? file.slice(1) : file;
+    const corePath = clean.startsWith("core/") ? clean : `core/${clean}`;
+    return getExtUrl(corePath);
+};
+
 // Recursos Visuais Padrão (Institucionais)
-export const LOGO_PREFEITURA = getExtUrl("assets/images/brasao-rio-branco.png");
-export const LOGO_PREFEITURA_FALLBACK = getExtUrl("assets/images/brasao-rio-branco.png");
-export const DEFAULT_IMG_FACHADA = getExtUrl("assets/images/fallback-1.jpeg");
-export const DEFAULT_IMG_BEZERROS = getExtUrl("assets/images/fallback-2.jpeg");
-export const CSS_URL = getExtUrl("assets/css/painel.css");
-export const TEMPLATE_URL = getExtUrl("templates/panel.html");
+export const LOGO_PREFEITURA = getCoreExtUrl("assets/images/brasao-rio-branco.png");
+export const LOGO_PREFEITURA_FALLBACK = getCoreExtUrl("assets/images/brasao-rio-branco.png");
+export const DEFAULT_IMG_FACHADA = getCoreExtUrl("assets/images/fallback-1.jpeg");
+export const DEFAULT_IMG_BEZERROS = getCoreExtUrl("assets/images/fallback-2.jpeg");
+export const CSS_URL = getCoreExtUrl("assets/css/painel.css");
+export const TEMPLATE_URL = getCoreExtUrl("templates/panel.html");
 
 // Notícias Oficiais (Feed RSS da Prefeitura)
 export const RSS_URL = "https://api.rss2json.com/v1/api.json?rss_url=https://riobrancodosul.atende.net/cidadao/rss/noticias";
