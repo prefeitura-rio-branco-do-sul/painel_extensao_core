@@ -1,0 +1,7 @@
+# Arquivos ignorados pelo Git
+node_modules/
+dist/
+*.crx
+*.pem
+.DS_Store
+Thumbs.db
