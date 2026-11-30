@@ -1,5 +1,8 @@
+# Normalização de quebras de linha
 * text=auto eol=lf
+
 *.png binary
 *.jpg binary
 *.jpeg binary
-*.svg text
+*.svg text eol=lf
+*.ico binary

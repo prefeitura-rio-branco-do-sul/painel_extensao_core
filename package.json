@@ -1,18 +1,23 @@
 {
   "name": "painel_extensao_core",
   "version": "1.0.0",
-  "description": "Núcleo compartilhado de estilo institucional, notícias e chamadas para extensões de painéis da Prefeitura de Rio Branco do Sul",
+  "description": "Núcleo visual e estrutural compartilhado para extensões de painéis de atendimento da Prefeitura de Rio Branco do Sul",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "test": "node -c index.js src/core/panelEngine.js src/components/audio.js src/components/calls.js src/components/carousel.js src/components/clock.js src/services/rssService.js src/utils/dom.js src/utils/formatters.js src/utils/validation.js src/config/constants.js"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prefeitura-rio-branco-do-sul/painel_extensao_core.git"
+  },
   "keywords": [
     "painel",
     "prefeitura-rio-branco-do-sul",
     "tv",
-    "core"
+    "core",
+    "chrome-extension"
   ],
-  "author": "Departamento de Tecnologia da Informação (DETEC)",
+  "author": "Departamento de Tecnologia da Informação (DETEC) - Prefeitura Municipal de Rio Branco do Sul",
   "license": "MIT"
 }

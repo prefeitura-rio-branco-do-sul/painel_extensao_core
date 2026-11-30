@@ -1,7 +1,13 @@
-# Arquivos ignorados pelo Git
+# Dependências e caches locais
 node_modules/
-dist/
-*.crx
-*.pem
+.npm/
+
+# Sistema operacional e IDEs
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+
+# Arquivos de log
+*.log
+npm-debug.log*
