@@ -2,6 +2,21 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.1.0] - 2026-12-01
+
+### Adicionado
+- Métodos de ciclo de vida de visibilidade no `PanelEngine`: `show()`, `hide()`, `isVisible()` e `syncMountContainer()`.
+- Suporte nativo ao Top Layer da Fullscreen API (`fullscreenchange`), garantindo que o painel permaneça visível mesmo quando o sistema hospedeiro aciona `Element.requestFullscreen()`.
+- Opções `startVisible` e `audioWhenHidden` no `PanelEngine.init()`.
+- Suporte flexível a logotipos horizontais e quadrados via `.logo-sistema` e variáveis CSS (`--rbs-system-logo-height`, `--rbs-system-logo-width`, `--rbs-system-logo-max-width`).
+
+### Modificado
+- Removidas regras CSS específicas do UniGUI/IDS (`#O95_id` e `canvas`) de `assets/css/layout.css`; visibilidade de `#rbs-painel-app` agora controlada exclusivamente por `body.rbs-active`.
+- Adicionado `overflow: hidden` em `.unit-title` e `.patient-name` para truncamento correto de títulos e nomes longos com reticências.
+- Generalizado fallback de `parseDestination` de `"CONSULTÓRIO"` para `"ATENDIMENTO"`.
+- Omitido separador `•` no histórico quando não há horário/timestamp informado.
+- Reforçado `audio.js` com proteção contra falhas de rede no chime (`onerror`), cancelamento de chime anterior sobreposto e garantia de disparo único da síntese de voz.
+
 ## [1.0.0] - 2026-11-30
 
 ### Adicionado

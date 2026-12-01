@@ -28,7 +28,8 @@ export const isValidPatientName = (name) => {
 export const isValidLocation = (loc) => {
     if (!loc || typeof loc !== "string") return false;
     const clean = loc.trim();
-    if (clean.length < 2) return false;
+    if (clean.length < 1) return false;
+    if (/^[\s\-._+*#?!/\\()]+$/.test(clean)) return false;
     const lower = clean.toLowerCase();
     if (lower.includes("inicializ") || lower.includes("carreg") || lower.includes("aguard")) return false;
     if (lower.includes("local atend") || lower.includes("local de atend")) return false;

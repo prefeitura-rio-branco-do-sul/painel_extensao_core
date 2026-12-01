@@ -161,6 +161,11 @@ export const createPanelDOM = async (param1, param2, param3) => {
             .replace(/\{\{LOGO_SISTEMA\}\}/g, logoSistema)
             .replace(/\{\{LOGO_IDS\}\}/g, logoSistema)
             .replace(/\{\{NOME_SISTEMA\}\}/g, nomeSistema);
+
+        if (!logoSistema) {
+            const logoContainer = root.querySelector("#rbs-logo-sistema-container");
+            if (logoContainer) logoContainer.style.display = "none";
+        }
     } else {
         console.error("[Painel Core] Nenhum template HTML encontrado para inicializar o painel.");
     }
@@ -171,9 +176,11 @@ export const createPanelDOM = async (param1, param2, param3) => {
 export const createHistoryItem = (name, location, calledAt, timeStr = "", active = false) => {
     const item = document.createElement("li");
     item.className = `call-item${active ? " active" : ""}`;
-    item.dataset.calledAt = String(calledAt);
+    if (calledAt !== null && calledAt !== undefined && !Number.isNaN(Number(calledAt))) {
+        item.dataset.calledAt = String(calledAt);
+    }
     item.dataset.location = location;
-    item.dataset.timeStr = timeStr;
+    item.dataset.timeStr = timeStr || "";
 
     const patient = document.createElement("span");
     patient.className = "patient-name";
@@ -181,8 +188,8 @@ export const createHistoryItem = (name, location, calledAt, timeStr = "", active
 
     const destination = document.createElement("span");
     destination.className = "call-location";
-    const ageLabel = timeStr || formatCallAge(calledAt, timeStr);
-    destination.textContent = `${location} • ${ageLabel}`;
+    const ageLabel = timeStr || (calledAt ? formatCallAge(calledAt, timeStr) : "");
+    destination.textContent = ageLabel ? `${location} • ${ageLabel}` : location;
 
     item.append(patient, destination);
     return item;

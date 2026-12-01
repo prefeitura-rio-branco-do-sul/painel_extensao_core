@@ -20,6 +20,7 @@
 
 #rbs-painel-app .unit-title {
     flex: 1;
+    min-width: 0;
     margin: 0 0.83vw;
     font-size: 2vw;
     font-weight: 800;
@@ -27,6 +28,7 @@
     text-transform: uppercase;
     letter-spacing: -0.03vw;
     white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
 }
 
@@ -72,6 +74,7 @@
     text-align: right;
 }
 
+#rbs-painel-app .logo-sistema,
 #rbs-painel-app .logo-ids {
     border-left: 0.05vw solid #cbd5e1;
     padding-left: 1.04vw;
@@ -79,8 +82,11 @@
     align-items: center;
 }
 
+#rbs-painel-app .logo-sistema img,
 #rbs-painel-app .logo-ids img {
-    width: 3.5vw;
+    width: var(--rbs-system-logo-width, auto);
+    height: var(--rbs-system-logo-height, 3.5vw);
+    max-width: var(--rbs-system-logo-max-width, 9vw);
     object-fit: contain;
     display: block;
 }

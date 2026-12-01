@@ -4,20 +4,13 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 
-/* Oculta canvas estáticos do UniGUI apenas no modo painel */
-body.rbs-active canvas {
+/* Estrutura Principal do Painel RBS (Oculto até body.rbs-active estar presente) */
+#rbs-painel-app {
     display: none !important;
 }
 
-/* Mantém o contêiner do UniGUI ativo em background com opacidade zero
-   para preservar o cálculo de layout e eventos AJAX do ExtJS sem erro */
-body.rbs-active #O95_id {
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-
-/* Estrutura Principal do Painel RBS (Overlay tela cheia) */
-#rbs-painel-app {
+/* Overlay tela cheia quando o modo painel estiver ativo */
+body.rbs-active #rbs-painel-app {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;

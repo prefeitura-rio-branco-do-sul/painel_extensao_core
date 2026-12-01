@@ -34,7 +34,8 @@ export const initCalls = (elements, options = {}) => {
             const timeStr = item.dataset.timeStr;
             const locEl = item.querySelector(".call-location");
             if (locEl) {
-                locEl.textContent = `${location} • ${formatCallAge(calledAt, timeStr)}`;
+                const ageLabel = formatCallAge(calledAt, timeStr);
+                locEl.textContent = ageLabel ? `${location} • ${ageLabel}` : location;
             }
         });
     };
@@ -78,7 +79,13 @@ export const initCalls = (elements, options = {}) => {
             callsList.querySelectorAll(".current-call").forEach((el) => el.classList.remove("current-call"));
             callsList.querySelectorAll(".call-item.active").forEach((el) => el.classList.remove("active"));
 
-            const historyItem = createHistoryItem(name, location, call.timestamp || Date.now(), parsed.timeStr || "", true);
+            const historyItem = createHistoryItem(
+                name,
+                location,
+                call.timestamp || Date.now(),
+                call.timeStr || parsed.timeStr || "",
+                true
+            );
             historyItem.classList.add("current-call");
             callsList.prepend(historyItem);
 
@@ -116,7 +123,7 @@ export const initCalls = (elements, options = {}) => {
             if (!c || !isValidPatientName(c.name)) return;
             const parsed = parseDestination(c.location || "");
             const location = isValidLocation(parsed.location) ? parsed.location : (isValidLocation(c.location) ? c.location : "ATENDIMENTO");
-            const calledAt = c.calledAt || c.timestamp || Date.now();
+            const calledAt = c.calledAt !== undefined ? c.calledAt : (c.timestamp !== undefined ? c.timestamp : null);
             const timeStr = c.timeStr || parsed.timeStr || "";
 
             const item = createHistoryItem(c.name, location, calledAt, timeStr, idx === 0);

@@ -1,6 +1,6 @@
 {
   "name": "painel_extensao_core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Núcleo visual e estrutural compartilhado para extensões de painéis de atendimento da Prefeitura de Rio Branco do Sul",
   "main": "index.js",
   "type": "module",

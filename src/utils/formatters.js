@@ -27,7 +27,7 @@ export const formatCallAge = (calledAt, fallbackTime = "") => {
 };
 
 export const parseDestination = (raw) => {
-    if (!raw) return { location: "CONSULTÓRIO", timeStr: "" };
+    if (!raw) return { location: "ATENDIMENTO", timeStr: "" };
     let clean = raw.replace(/^comparecer\s+[àa]\s*:\s*/i, "").trim();
     const match = clean.match(/^(.*?)\s*-\s*(\d{1,2}:\d{2})$/);
     if (match) {

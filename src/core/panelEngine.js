@@ -28,6 +28,7 @@ import { fetchRssNews } from "../services/rssService.js";
 export class PanelEngine {
     constructor() {
         this.initialized = false;
+        this.rootElement = null;
         this.config = {};
         this.calls = null;
         this.carousel = null;
@@ -50,6 +51,8 @@ export class PanelEngine {
             defaultUnitTitle: config.defaultUnitTitle || "UNIDADE DE ATENDIMENTO",
             callDuration: config.callDuration || CALL_PRESENTATION_DURATION,
             enableAudio: Boolean(config.enableAudio),
+            audioWhenHidden: Boolean(config.audioWhenHidden),
+            startVisible: config.startVisible !== false,
             audioChimeUrl: config.audioChimeUrl || DEFAULT_CHIME_URL,
             audioRate: config.audioRate || DEFAULT_AUDIO_RATE,
             audioLang: config.audioLang || DEFAULT_AUDIO_LANG,
@@ -62,10 +65,7 @@ export class PanelEngine {
         // 1. Injeta CSS institucional
         injectStyles(this.config.cssUrl);
 
-        // 2. Marca o body
-        document.body.classList.add("rbs-active");
-
-        // 3. Monta a interface do Painel a partir do template desacoplado
+        // 2. Monta a interface do Painel a partir do template desacoplado
         const rbsApp = await createPanelDOM({
             logoPrefeitura: this.config.logoPrefeitura,
             logoSistema: this.config.logoSistema,
@@ -73,8 +73,18 @@ export class PanelEngine {
             templateUrl: this.config.templateUrl
         });
 
-        if (!document.getElementById("rbs-painel-app")) {
-            document.body.appendChild(rbsApp);
+        this.rootElement = rbsApp;
+        this.syncMountContainer();
+
+        // Garante visibilidade no Top Layer caso o sistema utilize Element.requestFullscreen()
+        document.addEventListener("fullscreenchange", () => this.syncMountContainer());
+        document.addEventListener("webkitfullscreenchange", () => this.syncMountContainer());
+
+        // 3. Define visibilidade inicial
+        if (this.config.startVisible) {
+            document.body.classList.add("rbs-active");
+        } else {
+            document.body.classList.remove("rbs-active");
         }
 
         // 4. Mapeamento de Elementos da Interface
@@ -148,7 +158,7 @@ export class PanelEngine {
                 presentationDuration: this.config.callDuration,
                 onCallEnd: () => this.carousel && this.carousel.adjustLines(),
                 onCallAnnounced: (call) => {
-                    if (this.config.enableAudio && this.audio) {
+                    if (this.config.enableAudio && this.audio && (this.isVisible() || this.config.audioWhenHidden)) {
                         this.audio.playCallAudio(call.name, call.location);
                     }
                 }
@@ -176,6 +186,42 @@ export class PanelEngine {
         }
 
         return this;
+    }
+
+    syncMountContainer() {
+        if (!this.rootElement) return;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+        let targetContainer = document.body;
+
+        // Se um elemento filho do body estiver em Fullscreen (Top Layer), monta o painel dentro dele
+        if (fsEl && fsEl !== document.documentElement && fsEl !== document.body && fsEl !== this.rootElement) {
+            targetContainer = fsEl;
+        }
+
+        if (targetContainer && this.rootElement.parentElement !== targetContainer) {
+            targetContainer.appendChild(this.rootElement);
+        }
+    }
+
+    show() {
+        this.syncMountContainer();
+        if (!document.body.classList.contains("rbs-active")) {
+            document.body.classList.add("rbs-active");
+            if (this.carousel && typeof this.carousel.adjustLines === "function") {
+                window.requestAnimationFrame(() => this.carousel.adjustLines());
+            }
+        }
+    }
+
+    hide() {
+        if (document.body.classList.contains("rbs-active")) {
+            document.body.classList.remove("rbs-active");
+        }
+        this.syncMountContainer();
+    }
+
+    isVisible() {
+        return document.body.classList.contains("rbs-active");
     }
 
     setUnitTitle(title) {

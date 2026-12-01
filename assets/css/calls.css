@@ -178,6 +178,7 @@
     font-weight: 800;
     color: #142a1e;
     text-transform: uppercase;
+    overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }

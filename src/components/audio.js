@@ -22,6 +22,8 @@ export const initAudioService = (options = {}) => {
         };
     }
 
+    let activeChime = null;
+
     const speak = (text) => {
         if (!("speechSynthesis" in window)) {
             console.warn("[Painel Audio] SpeechSynthesis não suportado neste navegador.");
@@ -39,6 +41,21 @@ export const initAudioService = (options = {}) => {
         }
     };
 
+    const stop = () => {
+        if (activeChime) {
+            try {
+                activeChime.onended = null;
+                activeChime.onerror = null;
+                activeChime.pause();
+                activeChime.currentTime = 0;
+            } catch (_) {}
+            activeChime = null;
+        }
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+    };
+
     const playCallAudio = (name, location) => {
         if (!enabled || !name) return;
 
@@ -47,30 +64,42 @@ export const initAudioService = (options = {}) => {
             .replace("{name}", name)
             .replace("{location}", cleanLoc);
 
+        stop();
+
         if (!chimeUrl) {
             speak(textToSpeak);
             return;
         }
 
+        let spoken = false;
+        const speakOnce = () => {
+            if (spoken) return;
+            spoken = true;
+            speak(textToSpeak);
+        };
+
         try {
             const chime = new Audio(chimeUrl);
+            activeChime = chime;
 
             chime.onended = () => {
-                speak(textToSpeak);
+                if (activeChime === chime) activeChime = null;
+                speakOnce();
+            };
+
+            chime.onerror = () => {
+                if (activeChime === chime) activeChime = null;
+                console.warn("[Painel Audio] Erro ao carregar arquivo de alerta sonoro. Falando diretamente...");
+                speakOnce();
             };
 
             chime.play().catch((err) => {
+                if (activeChime === chime) activeChime = null;
                 console.warn("[Painel Audio] Alerta sonoro bloqueado ou offline. Falando diretamente...", err);
-                speak(textToSpeak);
+                speakOnce();
             });
         } catch (e) {
-            speak(textToSpeak);
-        }
-    };
-
-    const stop = () => {
-        if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
+            speakOnce();
         }
     };
 
